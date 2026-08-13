@@ -1,5 +1,6 @@
 python-telegram-bot==21.6
 motor==3.5.1
+pymongo==4.9.2
 Pillow==10.4.0
 python-dotenv==1.0.1
 fonttools==4.53.1
