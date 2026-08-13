@@ -1,0 +1,25 @@
+# Koyeb auto-detects the Dockerfile in the repo root when you create a new
+# service from this GitHub repo, so no dashboard config is strictly needed
+# beyond setting the environment variables below. This file documents the
+# expected setup / can be used with the Koyeb CLI (`koyeb deploy`).
+
+name: kang-bot
+services:
+  - name: kang-bot
+    type: worker
+    docker:
+      dockerfile: Dockerfile
+    env:
+      - key: BOT_TOKEN
+        secret: bot-token
+      - key: MONGO_URI
+        secret: mongo-uri
+      - key: MONGO_DB_NAME
+        value: kangbot
+      - key: OWNER_ID
+        secret: owner-id
+      - key: MAX_STICKERS_PER_PACK
+        value: "120"
+    regions:
+      - was
+    instance_type: free
